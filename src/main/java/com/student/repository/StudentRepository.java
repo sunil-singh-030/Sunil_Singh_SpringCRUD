@@ -18,16 +18,13 @@ public class StudentRepository {
     private JdbcTemplate jdbcTemplate;
 
     // RowMapper to convert database rows to Student objects
-    private RowMapper<Student> studentRowMapper = new RowMapper<Student>() {
-        @Override
-        public Student mapRow(ResultSet rs, int rowNum) throws SQLException {
-            Student student = new Student();
-            student.setId(rs.getInt("id"));
-            student.setName(rs.getString("name"));
-            student.setEmail(rs.getString("email"));
-            student.setCourse(rs.getString("course"));
-            return student;
-        }
+    private RowMapper<Student> studentRowMapper = (rs, rowNum) -> {
+        Student student = new Student();
+        student.setId(rs.getInt("id"));
+        student.setName(rs.getString("name"));
+        student.setEmail(rs.getString("email"));
+        student.setCourse(rs.getString("course"));
+        return student;
     };
 
     // Create a new student
@@ -45,7 +42,7 @@ public class StudentRepository {
     // Get student by id
     public Student getStudentById(Integer id) {
         String sql = "SELECT * FROM students WHERE id = ?";
-        List<Student> students = jdbcTemplate.query(sql, new Object[]{id}, studentRowMapper);
+        List<Student> students = jdbcTemplate.query(sql, studentRowMapper, id);
         return students.isEmpty() ? null : students.get(0);
     }
 

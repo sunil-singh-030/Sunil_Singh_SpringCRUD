@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management | Premium CRUD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-background"></div>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>Student Portal</h1>
+            </div>
+            <p>Advanced Academic Record Management System</p>
+        </header>
+
+        <main>
+            <!-- Dashboard Stats (Visual only) -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-info">
+                        <span class="stat-value" id="studentCount">0</span>
+                        <span class="stat-label">Total Students</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-book-open"></i>
+                    <div class="stat-info">
+                        <span class="stat-value">4</span>
+                        <span class="stat-label">Active Courses</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Student Section -->
+            <section class="form-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-plus"></i> Enrollment Form</h2>
+                </div>
+                <form id="addStudentForm" class="student-form">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="John Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="john@university.edu" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course"><i class="fas fa-graduation-cap"></i> Major / Course</label>
+                        <input type="text" id="course" name="course" placeholder="Computer Science" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-add">
+                        <span>Enroll Student</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <div id="formMessage" class="message"></div>
+                </form>
+            </section>
+
+            <!-- Students List Section -->
+            <section class="list-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-list-ul"></i> Student Directory</h2>
+                    <button id="refreshBtn" class="btn-refresh"><i class="fas fa-sync-alt"></i></button>
+                </div>
+                <div id="loadingSpinner" class="spinner-container" style="display:none;">
+                    <div class="spinner"></div>
+                    <p>Fetching records...</p>
+                </div>
+                <div class="table-responsive">
+                    <table id="studentTable" class="students-table">
+                        <thead>
+                            <tr>
+                                <th># ID</th>
+                                <th>Student Details</th>
+                                <th>Email</th>
+                                <th>Course</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentBody">
+                            <tr class="empty-row">
+                                <td colspan="5">
+                                    <div class="empty-state">
+                                        <i class="fas fa-folder-open"></i>
+                                        <p>No student records found</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- Edit Modal -->
+        <div id="editModal" class="modal">
+            <div class="modal-content glass">
+                <div class="modal-header">
+                    <h2><i class="fas fa-user-edit"></i> Edit Records</h2>
+                    <span class="close">&times;</span>
+                </div>
+                <form id="editForm" class="student-form">
+                    <input type="hidden" id="editId" name="id">
+                    
+                    <div class="form-group">
+                        <label for="editName">Full Name</label>
+                        <input type="text" id="editName" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editEmail">Email Address</label>
+                        <input type="email" id="editEmail" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editCourse">Course</label>
+                        <input type="text" id="editCourse" name="course" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-update">
+                        <span>Save Changes</span>
+                        <i class="fas fa-check"></i>
+                    </button>
+                    <div id="editMessage" class="message"></div>
+                </form>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Academic Record Management. Built with <i class="fas fa-heart"></i> & Spring Boot</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

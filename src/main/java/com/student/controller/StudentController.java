@@ -21,7 +21,10 @@ public class StudentController {
     @PostMapping
     public ResponseEntity<String> addStudent(@RequestBody Student student) {
         String result = studentService.addStudent(student);
-        return ResponseEntity.status(HttpStatus.CREATED).body(result);
+        if (result.contains("successfully")) {
+            return ResponseEntity.status(HttpStatus.CREATED).body(result);
+        }
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(result);
     }
 
     // GET - Get all students
@@ -46,13 +49,19 @@ public class StudentController {
     public ResponseEntity<String> updateStudent(@PathVariable Integer id, @RequestBody Student student) {
         student.setId(id);
         String result = studentService.updateStudent(student);
-        return ResponseEntity.ok(result);
+        if (result.contains("successfully")) {
+            return ResponseEntity.ok(result);
+        }
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(result);
     }
 
     // DELETE - Delete a student
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteStudent(@PathVariable Integer id) {
         String result = studentService.deleteStudent(id);
-        return ResponseEntity.ok(result);
+        if (result.contains("successfully")) {
+            return ResponseEntity.ok(result);
+        }
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(result);
     }
 }
