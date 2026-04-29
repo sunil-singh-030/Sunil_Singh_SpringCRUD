@@ -1,0 +1,50 @@
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.iml
+*.iws
+*.ipr
+
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Spring Boot
+.env
+.env.local
+
+# Build
+build/
+dist/
+out/
+
+# Dependencies
+node_modules/
+.gradle/
+
+# Database files
+*.db
+*.sqlite
+
+# Miscellaneous
+.cache/
+*.tmp
